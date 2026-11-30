@@ -1,6 +1,6 @@
 {
   "name": "zabidok/php-onerecord-entities",
-  "description": "PHP ONE Record entities",
+  "description": "Doctrine ORM entities for the IATA ONE Record data model (standard 2026-07)",
   "type": "library",
   "license": "MIT",
   "authors": [
@@ -10,9 +10,13 @@
     }
   ],
   "require": {
-    "php": ">=8.1",
+    "php": ">=8.3",
     "doctrine/orm": "^3.3",
+    "symfony/doctrine-bridge": "^7.2",
     "symfony/uid": "^7.2"
+  },
+  "suggest": {
+    "symfony/validator": "Enforces the length and pattern constraints the ontology declares on a few properties"
   },
   "autoload": {
     "psr-4": {
@@ -21,7 +25,7 @@
   },
   "extra": {
     "branch-alias": {
-      "dev-main": "1.0-dev"
+      "dev-main": "2.0-dev"
     }
   },
   "minimum-stability": "dev",
