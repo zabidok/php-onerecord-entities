@@ -9,7 +9,7 @@ namespace Zabidok\OneRecordEntities\Entity;
  * `one-record:entity:generate` (Решение 5 of zabidok/or
  * docs/adr/001-ir-to-doctrine-mapping.md): a natural-key code plus
  * label/description/sameAs columns (Решение 5.3/5.4). Implemented by every
- * `Zabidok\OneRecordEntities\Generated\CodeList\{Name}Base` reference class, so
+ * `Zabidok\OneRecordEntities\Entity\CodeList\{Name}` reference class, so
  * a code-list loader can upsert members generically across all code lists
  * without a per-list switch statement.
  */
