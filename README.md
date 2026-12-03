@@ -2,7 +2,7 @@
 
 Doctrine ORM entities for the [IATA ONE Record](https://iata-cargo.github.io/ONE-Record/) data model, release **2026-07**: the Cargo ontology and the code lists it references, mapped to PostgreSQL.
 
-The classes are generated from the ontology in [zabidok/or](https://github.com/zabidok/or), a ONE Record server implementation, and copied here so that any PHP application can store ONE Record data without running that server. This release is taken from or **v0.7.0** (ontology ref `2026-07+d6fbefb`, the 2026-07 release plus the upstream fix IATA-Cargo/ONE-Record#429).
+The model follows the ONE Record ontology at ref `2026-07+d6fbefb`: the 2026-07 release plus the upstream fix IATA-Cargo/ONE-Record#429.
 
 ## What is inside
 
@@ -22,7 +22,7 @@ The classes are generated from the ontology in [zabidok/or](https://github.com/z
 - PHP 8.3 or newer
 - `doctrine/orm` 3
 - `symfony/doctrine-bridge` and `symfony/uid` (UUID primary keys)
-- PostgreSQL. The mapping is generated and verified against PostgreSQL 16; other platforms are not tested.
+- PostgreSQL. The mapping is verified against PostgreSQL 16; other platforms are not tested.
 - Optional: `symfony/validator`, to enforce the length and pattern constraints the ontology declares on a few properties (for example the airline prefix of a waybill).
 
 ## Installation
@@ -112,14 +112,14 @@ $entityManager->flush();
 
 ## Upgrading from 2.x
 
-3.0 follows zabidok/or#525, where the generator stopped producing a `*Base` mapped superclass plus an empty subclass for each ontology class:
+3.0 replaces the pair of a `*Base` mapped superclass and an empty subclass with one class per ontology class:
 
 - The `Zabidok\OneRecordEntities\Generated\…\*Base` classes are gone; the properties and mapping live in the `Entity` classes. Code that type-hinted or extended a `*Base` class must use the `Entity` class instead. `Generated\Enum` is unchanged.
 - Schema changes: the `logistics_event_leaf` table is dropped; `explicitly_empty_collections` is added to `logistics_object`, `logistics_event`, `party`, `booking_segment`, `booking_preferences`, `line_item_package` and `waybill_line_item`; new tables `airport_code`, `country_code` and `package_type_code`. Generate a migration after upgrading.
 
 ## Contributing
 
-The entities are generated, so changes to the model belong in the generator of [zabidok/or](https://github.com/zabidok/or); this repository receives its output. Issues about packaging or documentation are welcome here.
+Issues and pull requests are welcome.
 
 ## License
 
