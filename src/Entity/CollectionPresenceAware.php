@@ -6,7 +6,7 @@ namespace Zabidok\OneRecordEntities\Entity;
 
 /**
  * An entity that can tell a relational collection that was never set from
- * one that was set to `[]` (zabidok/or#107, zabidok/or docs/adr/057-relational-collection-presence.md).
+ * one that was set to `[]`.
  *
  * Doctrine always hands back an initialised, empty `Collection`, so the
  * difference lives in one `json` column of the hierarchy root listing the
