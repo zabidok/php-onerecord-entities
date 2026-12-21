@@ -19,7 +19,9 @@ interface ReferenceListEntry
 
     /**
      * The member's own IRI as the ontology declares it, or null for a
-     * code the ontology does not define. Declared here so a consumer can ask
+     * code outside a list the ontology enumerates. A list the ontology
+     * declares with no members (`CurrencyCode`) answers `<list IRI>#<code>`
+     * for every code. Declared here so a consumer can ask
      * any reference entry for its IRI without knowing its concrete class —
      * `Data-Model/code-lists.md` requires every referenced code list element to
      * be identified by a URI, and JSON-LD serialisation will need it

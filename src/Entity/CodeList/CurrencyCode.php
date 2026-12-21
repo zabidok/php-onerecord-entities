@@ -48,7 +48,7 @@ class CurrencyCode implements ReferenceListEntry
 
     public function getIri(): ?string
     {
-        return self::memberIris()[$this->code] ?? null;
+        return self::memberIris()[$this->code] ?? 'https://onerecord.iata.org/ns/code-lists/CurrencyCode#'.$this->code;
     }
 
     /**
