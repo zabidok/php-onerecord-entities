@@ -25,7 +25,7 @@ class Carrier extends Company
      */
     #[ORM\Column(length: 3, nullable: true)]
     #[Assert\Length(max: 3)]
-    #[Assert\Regex(pattern: '/^[-9]+$/')]
+    #[Assert\Regex(pattern: '/^[0-9]+$/')]
     private ?string $prefix = null;
 
     public function getAirlineCode(): ?string

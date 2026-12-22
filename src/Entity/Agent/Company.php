@@ -18,7 +18,7 @@ class Company extends Organization
      */
     #[ORM\Column(length: 7, nullable: true)]
     #[Assert\Length(max: 7)]
-    #[Assert\Regex(pattern: '/^[-9]+$/')]
+    #[Assert\Regex(pattern: '/^[0-9]+$/')]
     private ?string $iataCargoAgentCode = null;
 
     /**
@@ -26,7 +26,7 @@ class Company extends Organization
      */
     #[ORM\Column(length: 4, nullable: true)]
     #[Assert\Length(max: 4)]
-    #[Assert\Regex(pattern: '/^[-9]+$/')]
+    #[Assert\Regex(pattern: '/^[0-9]+$/')]
     private ?string $iataCargoAgentLocationIdentifier = null;
 
     public function getIataCargoAgentCode(): ?string
